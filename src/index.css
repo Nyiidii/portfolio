@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  --color-cream: #f4f1ea;
+  --color-cream-muted: #e6e2d8;
+  --color-ink: #111111;
+  --color-ink-muted: #6b6862;
+  --color-cyan-accent: #00d4ff;
+  --color-emerald-status: #22c55e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #f4f1ea;
+    color: #111111;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Signature Nathan Trost Display Typography */
+.font-display-condensed {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 0.94;
+}
+
+.font-eyebrow {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.outlined-wordmark {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.16);
+  user-select: none;
+}
+
+.outlined-wordmark-dark {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(17, 17, 17, 0.16);
+  user-select: none;
+}
+
+/* Subtle Tactile Film Grain Overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.06'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Chromatic RGB Aberration Editorial Effect */
+.rgb-glitch {
+  text-shadow:
+    -1.5px 0 0 rgba(255, 0, 76, 0.35),
+    1.5px 0 0 rgba(0, 212, 255, 0.4);
+  transition: text-shadow 0.25s ease;
+}
+
+.rgb-glitch-hover:hover .rgb-glitch,
+.rgb-glitch:hover {
+  text-shadow:
+    -3px 0 0 rgba(255, 0, 76, 0.72),
+    3px 0 0 rgba(0, 212, 255, 0.8);
+}
+
+.rgb-card-media {
+  position: relative;
+}
+
+.rgb-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 0, 76, 0.12) 0%,
+    transparent 20%,
+    transparent 80%,
+    rgba(0, 212, 255, 0.14) 100%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 0.3s ease;
+}
+
+.group:hover .rgb-card-media::after {
+  opacity: 1;
+}
+
+/* GPU-Accelerated Dual-Row Marquee */
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 38s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 42s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-marquee-left,
+.marquee-wrapper:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}
+
+/* Custom Thin Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3d3d3d;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00d4ff;
+}
